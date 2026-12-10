@@ -230,11 +230,17 @@ const courses = [
 ];
 const posts = [
   {id:'postmortem-community-web-app',kind:'postmortem',draft:true,date:'2026-12-09',project:'community-web-app',
-   title:'Postmortem: what broke in the Community Web App backend',tags:['backend','testing']},
+   title:'Postmortem: what broke in the Community Web App backend',tags:['backend','testing'],
+   body:{'What happened':'On this team project I owned the whole backend, which meant the routes, the Mongoose models and the Express server. Six other people were building on top of what I wrote, so when something on my side broke, it broke for everyone.',
+         'What I did':'I wrote unit and integration tests with Jest and Supertest so I could catch problems in the API before the rest of the team ran into them. The full write-up of the specific issue is still in progress.'}},
   {id:'knight-hacks-scoping',kind:'build',draft:true,date:'2026-12-09',project:'knight-hacks',
-   title:'Scoping a game in 36 hours at Knight Hacks',tags:['leadership','teamwork']},
-  {id:'resume-ai-feedback',kind:'til',draft:true,date:'2026-12-09',
-   title:'TIL my resume was a list, not an argument',tags:['career','writing']}
+   title:'Scoping a game in 36 hours at Knight Hacks',tags:['leadership','teamwork'],
+   body:{'The goal':'Ship a working game in 36 hours with a team of three at UCF\u2019s Knight Hacks hackathon. I was the team lead.',
+         'What I built':'Most of my job was deciding what we were actually going to build. I set the scope, split up the tasks and set internal deadlines so we would have something playable by the end instead of a half-finished bigger idea.'}},
+  {id:'resume-ai-feedback',kind:'til',draft:false,date:'2026-12-09',
+   title:'TIL my resume was a list, not an argument',tags:['career','writing'],
+   body:{'What I learned':'Previously, I saw a resume as a list of everything I had done. I ran mine through AI feedback against a real Junior Software Developer posting, and it showed me that every line should support what that specific job is asking for.',
+         'Why it matters':'The biggest gap it found was that I listed Java as a main language, but none of my projects used it, even though Java was the focus of the posting. That is a big part of why building a Java backend project is next on my list.'}}
 ];
 
 /* ---------- helpers ---------- */
@@ -369,7 +375,7 @@ const postView = id => {
       <div class="sub" style="display:flex;gap:8px;margin-bottom:10px"><span class="kind ${p.kind}">${p.kind}</span>${p.draft?'<span class="draft">draft</span>':''}<span class="note">${fmtDate(p.date)}</span></div>
       <h2>${esc(p.title)}</h2>
       ${proj?`<p class="note">Related: <a href="${projects.includes(proj)?'#p-'+proj.id:'#writing'}">${esc(proj.name)}</a></p>`:''}
-      ${sections.map(s=>`<h3>${s}</h3><p class="ph">Post coming soon.</p>`).join('')}
+      ${sections.map(s=>`<h3>${s}</h3>`+(p.body&&p.body[s]?`<p>${esc(p.body[s])}</p>`:'<p class="ph">Coming soon.</p>')).join('')}
       <div style="margin-top:20px">${tags(p.tags)}</div>
     </div></article>`;
 };
