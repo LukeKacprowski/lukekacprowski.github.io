@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luke Kacprowski | Portfolio</title>
+<meta name="claude:search" content="A dark, GitHub-styled developer portfolio with a profile sidebar and tabs for an overview, projects, a commit-style dev log, writing samples and a resume. Projects appear as repository cards and blog posts appear as commits, linked by shared tags and a monthly activity graph. Similar to a GitHub profile page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, confident student developer; GitHub-familiar, nothing flashy
+   IDEA: a GitHub profile page where projects are repos and blog posts are commits
+   PICTURE: README card + repo cards + monthly contribution graph on the overview
+   COLOUR and TYPE: GitHub dark (#0d1117), one blue link accent, green only for the activity graph; Inter + JetBrains Mono for hashes, tags, dates
+   LAYOUT: sticky profile sidebar left, tab bar + content right; stacks under 860px */
+:root{color-scheme:dark;--bg:#0d1117;--panel:#161b22;--line:#30363d;--ink:#e6edf3;--muted:#8b949e;--link:#4493f8;--tab:#f78166;--g0:#161b22;--g1:#0e4429;--g2:#006d32;--g3:#26a641;--g4:#39d353;--sans:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);overflow-x:clip}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.mono{font-family:var(--mono)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:#010409;border-bottom:1px solid var(--line)}
+.top-in{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px);display:flex;align-items:center;gap:14px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600}
+.logo span{color:var(--muted);font-weight:400}
+.tabs{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;display:flex;align-items:center;gap:8px;padding:12px 14px;color:var(--ink);border-bottom:2px solid transparent;font-size:14px;min-height:44px}
+.tabs a:hover{text-decoration:none;background:#1f242c;border-radius:6px 6px 0 0}
+.tabs a.on{border-bottom-color:var(--tab);font-weight:600}
+.count{background:#30363d;border-radius:20px;padding:0 7px;font-size:12px;color:var(--ink)}
+</style>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#overview">
+      <svg width="28" height="28" viewBox="0 0 16 16" aria-hidden="true"><path fill="#e6edf3" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      LukeKacprowski <span>/ portfolio</span>
+    </a>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+</header>
+
+<style>
+.page{max-width:1240px;margin:0 auto;padding:28px max(3vw,16px) 64px;display:grid;grid-template-columns:296px minmax(0,1fr);gap:32px;align-items:start}
+.side{position:sticky;top:132px}
+.avatar{width:100%;max-width:296px;aspect-ratio:1;border-radius:50%;border:1px solid var(--line);background:radial-gradient(circle at 35% 30%,#2d3a52,#111824 70%);display:grid;place-items:center;font-size:72px;font-weight:700;color:#c9d6ea;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.side h1{font-size:26px;line-height:1.2;margin:16px 0 0}
+.side .handle{font-size:20px;color:var(--muted);font-weight:300;margin:0 0 14px}
+.side .bio{margin:0 0 14px;font-size:16px}
+.btn{display:block;text-align:center;background:#21262d;border:1px solid #363b42;color:var(--ink);border-radius:6px;padding:8px 12px;font-weight:500;font-size:14px;min-height:40px;line-height:22px}
+.btn:hover{background:#30363d;text-decoration:none}
+.btn.green{background:#238636;border-color:#2ea043;color:#fff}
+.btn.green:hover{background:#2ea043}
+.meta{list-style:none;padding:0;margin:16px 0;display:grid;gap:6px;font-size:14px}
+.meta li{display:flex;gap:8px;align-items:center;color:var(--ink)}
+.meta svg{flex:none;fill:var(--muted)}
+.side hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.side h2{font-size:16px;margin:0 0 8px}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:2px 10px;color:var(--muted)}
+@media(max-width:860px){.page{grid-template-columns:1fr}.side{position:static;display:grid;grid-template-columns:96px 1fr;gap:0 16px;align-items:center}.avatar{font-size:34px}.side h1{margin:0}.side .rest{grid-column:1/-1}}
+</style>
+<div class="page">
+  <aside class="side">
+    <div class="avatar"><img src="headshot.jpg" alt="Luke Kacprowski" style="object-position:50% 30%"></div>
+    <div>
+      <h1>Luke Kacprowski</h1>
+      <p class="handle">LukeKacprowski</p>
+    </div>
+    <div class="rest">
+      <p class="bio">Computer Science student at UCF. I work on the backend side of things and I write the documentation that goes with it.</p>
+      <a class="btn green" href="#resume">View resume</a>
+      <ul class="meta">
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 0a5 5 0 015 5c0 3.5-5 11-5 11S3 8.5 3 5a5 5 0 015-5zm0 7a2 2 0 100-4 2 2 0 000 4z"/></svg>Orlando, FL · open to remote</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1L0 5l8 4 6.5-3.25V11H16V5L8 1zM3 8.6V11c0 1.1 2.2 2 5 2s5-.9 5-2V8.6L8 11 3 8.6z"/></svg>University of Central Florida · May 2028</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1.75 2h12.5c.97 0 1.75.78 1.75 1.75v8.5A1.75 1.75 0 0114.25 14H1.75A1.75 1.75 0 010 12.25v-8.5C0 2.78.78 2 1.75 2zM1.5 4.4v7.85c0 .14.11.25.25.25h12.5a.25.25 0 00.25-.25V4.4L8.4 8.3a.75.75 0 01-.8 0z"/></svg><a href="mailto:lu383500@ucf.edu">lu383500@ucf.edu</a></li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M7.78 3.22a.75.75 0 010 1.06L4.56 7.5l3.22 3.22a.75.75 0 11-1.06 1.06L2.97 8.03a.75.75 0 010-1.06l3.75-3.75a.75.75 0 011.06 0zm.44 0a.75.75 0 011.06 0l3.75 3.75a.75.75 0 010 1.06l-3.75 3.75a.75.75 0 11-1.06-1.06L11.44 7.5 8.22 4.28a.75.75 0 010-1.06z"/></svg><a href="https://github.com/LukeKacprowski">github.com/LukeKacprowski</a></li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M0 1.5A1.5 1.5 0 011.5 0h13A1.5 1.5 0 0116 1.5v13a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 010 14.5zM4.5 6H2.5v7.5h2zm.2-2.6a1.15 1.15 0 10-2.3 0 1.15 1.15 0 002.3 0zM13.5 9c0-2-1.2-3.2-2.9-3.2-1.1 0-1.8.6-2.1 1.1V6h-2v7.5h2V9.6c0-.9.5-1.6 1.4-1.6s1.5.6 1.5 1.7v3.8h2z"/></svg><a href="https://www.linkedin.com/in/luke-kacprowski-994b48327/">LinkedIn</a></li>
+      </ul>
+      <hr>
+      <h2>Achievements</h2>
+      <div class="badges"><span class="badge">Eagle Scout</span><span class="badge">Knight Hacks team lead</span></div>
+    </div>
+  </aside>
+
+  <main id="main" aria-live="polite"></main>
+</div>
+
+<style>
+.box{border:1px solid var(--line);border-radius:6px;background:var(--bg);margin-bottom:24px}
+.box-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.box-b{padding:20px 24px}
+.readme h3{font-size:24px;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.readme h4{font-size:17px;margin:20px 0 8px}
+.readme p{margin:0 0 12px;max-width:70ch}
+.readme ul{margin:0 0 12px;padding-left:22px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px}
+.sec-h h3{font-size:16px;font-weight:400;margin:0}
+.repos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.repo{border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.repo-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.repo-t a{font-weight:600;font-size:15px}
+.pill{border:1px solid var(--line);color:var(--muted);border-radius:20px;font-size:12px;padding:0 7px}
+.repo p{margin:0;color:var(--muted);font-size:14px}
+.repo-f{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;color:var(--muted);margin-top:auto}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.tag{font-family:var(--mono);font-size:12px;background:#132339;color:#79c0ff;border-radius:20px;padding:1px 9px}
+.tag:hover{background:#1f6feb;color:#fff;text-decoration:none}
+.why{border-left:3px solid #1f6feb;background:#0d1d33;padding:8px 12px;border-radius:0 6px 6px 0;font-size:14px;color:var(--ink)}
+.why b{color:#79c0ff;font-weight:600}
+@media(max-width:700px){.repos{grid-template-columns:1fr}}
+</style>
+
+<style>
+.graph{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:4px}
+.cell{aspect-ratio:1;border-radius:3px;background:var(--g0);outline:1px solid rgba(255,255,255,.05);cursor:pointer;border:0;padding:0}
+.cell:focus-visible{outline:2px solid var(--link)}
+.months{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:4px;font-size:11px;color:var(--muted);margin-top:6px}
+.months span{text-align:center;white-space:nowrap;overflow:hidden}
+.legend{display:flex;align-items:center;gap:4px;justify-content:flex-end;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{width:11px;height:11px;border-radius:2px;display:inline-block}
+.gdetail{margin-top:12px;font-size:14px;min-height:22px}
+@media(max-width:600px){.months span:nth-child(even){visibility:hidden}}
+</style>
+
+<style>
+.commits{border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:24px}
+.day{padding:10px 16px;font-size:14px;color:var(--muted);border-bottom:1px solid var(--line);background:var(--panel);display:flex;align-items:center;gap:8px}
+.commit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.commit:last-child{border-bottom:0}
+.commit .msg{font-weight:600;font-size:15px}
+.commit .sub{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:12px;color:var(--muted)}
+.sha{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--muted);align-self:start;white-space:nowrap}
+.kind{font-family:var(--mono);font-size:11px;border-radius:20px;padding:0 7px;border:1px solid #3d444d}
+.kind.til{color:#d2a8ff;border-color:#6e40c9}.kind.build{color:#ffa657;border-color:#9e6a03}.kind.postmortem{color:#ff7b72;border-color:#8e1519}
+.draft{font-size:11px;color:#d29922;border:1px solid #9e6a03;border-radius:20px;padding:0 7px}
+.post h2{font-size:28px;line-height:1.15;margin:0 0 8px}
+.post h3{font-size:18px;margin:24px 0 6px}
+.post p{max-width:70ch;margin:0 0 12px}
+.ph{color:var(--muted);font-style:italic}
+.crumb{font-size:14px;margin-bottom:14px;color:var(--muted)}
+.resume-card{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.paper{width:150px;aspect-ratio:8.5/11;background:#f6f8fa;border-radius:4px;padding:14px 12px;display:grid;gap:5px;align-content:start}
+.paper i{display:block;height:5px;background:#c8d1dc;border-radius:2px}.paper i.h{height:9px;width:60%;background:#57606a;margin:0 auto 6px}
+.note{font-size:12px;color:var(--muted)}
+.course{padding:14px 16px;border-bottom:1px solid var(--line);display:grid;gap:6px}
+.course:last-child{border-bottom:0}
+.course-t{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.course-t b{font-size:15px}
+.course p{margin:0;color:var(--muted);font-size:14px;max-width:75ch}
+.code{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.st{font-size:11px;border-radius:20px;padding:0 8px;border:1px solid;margin-left:auto;white-space:nowrap}
+.st.done{color:#3fb950;border-color:#238636}.st.now{color:#d29922;border-color:#9e6a03}.st.plan{color:var(--muted);border-color:var(--line)}
+</style>
+
+<footer style="border-top:1px solid var(--line);padding:24px max(3vw,16px);text-align:center;color:var(--muted);font-size:12px">
+  © 2026 Luke Kacprowski · Hand-coded in HTML, CSS and JavaScript · Hosted on GitHub Pages
+</footer>
+
+<script>
+{
+/* ---------- DATA: add projects, writing and posts here; everything else updates itself ---------- */
+const LANG = {JavaScript:'#f1e05a',PHP:'#4F5D95',Luau:'#00a2ff',GDScript:'#355570',Writing:'#8b949e',Figma:'#a259ff'};
+const projects = [
+  {id:'community-web-app',name:'community-web-app',vis:'Team project',lang:'JavaScript',month:'2026-03',
+   desc:'MERN community site built by a team of 7. I owned the backend.',
+   points:['Designed the RESTful routes, Mongoose models and Express server','Built full CRUD for posts plus transactional email','Added server-side pagination and search','Wrote unit and integration tests with Jest and Supertest','Containerized the app with Docker'],
+   why:'I can own one layer of a team project and make it dependable for the people building on top of it.',
+   tags:['backend','testing','databases','teamwork']},
+  {id:'knight-hacks',name:'knight-hacks-game',vis:'Hackathon',lang:'GDScript',month:'2026-02',
+   desc:'Led a 3-person team that shipped a working game in 36 hours at UCF’s Knight Hacks.',
+   points:['Set the scope and internal deadlines','Assigned tasks and cut features so we finished on time'],
+   why:'I can make scope decisions under a hard deadline and keep a small team moving.',
+   tags:['leadership','teamwork']},
+  {id:'game-tracker',name:'game-tracker',vis:'In progress',lang:'JavaScript',month:'2025-09',
+   desc:'A Letterboxd-style site for video games where users can log, rate and review the games they play. Personal project on the MERN stack.',
+   points:['Building a RESTful API backend with Node.js, Express and MongoDB','Building a React frontend for logging, rating and reviewing games'],
+   why:'I build full-stack projects on my own time because I want to, not only when a class asks.',
+   tags:['backend','databases','side-project']},
+  {id:'lamp-contact-manager',name:'lamp-contact-manager',vis:'Team project',lang:'PHP',month:'2025-10',
+   desc:'Full-stack contact manager on a LAMP stack. I was the database engineer.',
+   points:['Designed and maintained the relational MySQL schema','Wrote the SQL queries behind create, read, update and delete'],
+   why:'I have worked with relational databases and SQL directly, not only through a framework.',
+   tags:['databases','backend','teamwork']}
+];
+const writing = [
+  {id:'rhetorical-analysis',name:'Rhetorical analysis of GitLab’s 2017 outage postmortem',lang:'Writing',month:'2026-10',file:'docs/Kacprowski_Rhetorical_Analysis.pdf',
+   desc:'How an incident report serves engineers, customers and leadership at the same time.',
+   why:'I understand blameless postmortems and how engineering teams write about failure.',tags:['writing','backend','documentation']},
+  {id:'backend-guide',name:'Backend development guide for UCF students',lang:'Figma',month:'2026-09',file:'docs/Kacprowski_Backend_Guide.pdf',
+   desc:'A webpage mockup in Figma that explains backend skills, electives and stacks to newer CS students.',
+   why:'I can explain technical topics to a less experienced reader, and I learned Figma to do it.',tags:['writing','backend','design']}
+];
+const courses = [
+  {group:'Software development',code:'COP 4331C',name:'Processes for Object-Oriented Software Development',status:'Completed',
+   note:'Team software process, requirements and design. I built two team projects here: the LAMP Contact Manager and the Community Web App.',tags:['backend','teamwork']},
+  {group:'Software development',code:'COP 3330',name:'Object-Oriented Programming',status:'Completed',
+   note:'Object-oriented design in Java, including classes, inheritance and interfaces.',tags:['backend']},
+  {group:'Software development',code:'COP 3223C',name:'Introduction to Programming with C',status:'Completed',
+   note:'Programming fundamentals and memory in C.',tags:[]},
+  {group:'Software development',code:'CNT 4714',name:'Enterprise Computing',status:'Completed',
+   note:'Technical elective on server-side Java, including multithreading, database access with JDBC and web applications.',tags:['backend','databases']},
+  {group:'Computer science core',code:'COP 3502C',name:'Computer Science I',status:'Completed',
+   note:'Data structures such as linked lists, stacks, queues and trees, plus recursion and algorithm analysis.',tags:[]},
+  {group:'Computer science core',code:'COP 3503C',name:'Computer Science II',status:'Completed',
+   note:'More advanced data structures and algorithms, such as graphs, dynamic programming and hashing.',tags:[]},
+  {group:'Computer science core',code:'COT 3100C',name:'Introduction to Discrete Structures',status:'Completed',
+   note:'Logic, proofs, sets and counting.',tags:[]},
+  {group:'Systems and security',code:'COP 3402',name:'Systems Software',status:'Completed',
+   note:'How programs get compiled and run, including assemblers, compilers and virtual machines.',tags:['backend']},
+  {group:'Systems and security',code:'CDA 3103C',name:'Computer Logic and Organization',status:'Completed',
+   note:'How a computer works at the hardware level.',tags:[]},
+  {group:'Systems and security',code:'CIS 3360',name:'Security in Computing',status:'Completed',
+   note:'Encryption, authentication and common security risks. This ties into the JWT authentication on my web app.',tags:['backend']},
+  {group:'Communication',code:'ENC 3250',name:'Professional Writing',status:'Fall 2026',
+   note:'Workplace genres such as emails, memos, resumes and incident reports. Most of my Writing tab comes from this class.',tags:['writing','documentation']},
+  {group:'Planned electives',code:'COP 4710',name:'Database Systems',status:'Planned',
+   note:'Relational database design and SQL at a deeper level.',tags:['databases','backend']},
+  {group:'Planned electives',code:'COP 4520',name:'Parallel and Distributed Processing',status:'Planned',
+   note:'Concurrency and systems that run across many machines.',tags:['backend']},
+  {group:'Planned electives',code:'CNT 4425',name:'Cloud Computing Management',status:'Planned',
+   note:'How applications are deployed and run in the cloud.',tags:['backend']}
+];
+const posts = [
+  {id:'postmortem-community-web-app',kind:'postmortem',draft:true,date:'2026-12-09',project:'community-web-app',
+   title:'Postmortem: what broke in the Community Web App backend',tags:['backend','testing']},
+  {id:'knight-hacks-scoping',kind:'build',draft:true,date:'2026-12-09',project:'knight-hacks',
+   title:'Scoping a game in 36 hours at Knight Hacks',tags:['leadership','teamwork']},
+  {id:'resume-ai-feedback',kind:'til',draft:true,date:'2026-12-09',
+   title:'TIL my resume was a list, not an argument',tags:['career','writing']}
+];
+
+/* ---------- helpers ---------- */
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sha = s => { let h=2166136261; for (const c of s) { h^=c.charCodeAt(0); h=Math.imul(h,16777619); } return (h>>>0).toString(16).padStart(8,'0').slice(0,7); };
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtDate = d => { const [y,m,day]=d.split('-').map(Number); return MON[m-1]+' '+day+', '+y; };
+const fmtMonth = m => { const [y,mo]=m.split('-').map(Number); return MON[mo-1]+' '+y; };
+const tags = t => t.map(x=>`<a class="tag" href="#tag-${esc(x)}">${esc(x)}</a>`).join(' ');
+const langDot = l => `<span><span class="dot" style="background:${LANG[l]||'#8b949e'}"></span>${esc(l)}</span>`;
+const allItems = () => [
+  ...projects.map(p=>({type:'project',month:p.month,label:p.name,href:'#p-'+p.id})),
+  ...writing.map(w=>({type:'writing',month:w.month,label:w.name,href:'#writing'})),
+  ...posts.map(p=>({type:'post',month:p.date.slice(0,7),label:p.title,href:'#post-'+p.id}))
+];
+
+const repoCard = (p, isWriting) => `
+  <article class="repo">
+    <div class="repo-t">
+      <a href="${isWriting ? esc(p.file) : '#p-'+p.id}">${esc(p.name)}</a>
+      <span class="pill">${isWriting ? 'ENC 3250' : esc(p.vis)}</span>
+    </div>
+    <p>${esc(p.desc)}</p>
+    <div class="why"><b>Why it matters:</b> ${esc(p.why)}</div>
+    <div class="repo-f">${langDot(p.lang)} ${tags(p.tags)}</div>
+  </article>`;
+
+const commitList = list => {
+  if (!list.length) return '<div class="commits"><div class="commit"><span class="note">No log posts yet.</span></div></div>';
+  const groups = {};
+  [...list].sort((a,b)=>b.date.localeCompare(a.date)).forEach(p=>(groups[p.date] ||= []).push(p));
+  return '<div class="commits">' + Object.entries(groups).map(([d,ps]) =>
+    `<div class="day"><svg width="16" height="16" viewBox="0 0 16 16" fill="#8b949e"><path d="M11.93 8.5a4 4 0 01-7.86 0H.75a.75.75 0 010-1.5h3.32a4 4 0 017.86 0h3.32a.75.75 0 010 1.5zM8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/></svg>Commits on ${fmtDate(d)}</div>` +
+    ps.map(p => `<div class="commit">
+        <div>
+          <a class="msg" href="#post-${p.id}">${esc(p.title)}</a>
+          <div class="sub"><span class="kind ${p.kind}">${p.kind}</span>${p.draft?'<span class="draft">draft</span>':''}${tags(p.tags)}</div>
+        </div>
+        <a class="sha" href="#post-${p.id}">${sha(p.id)}</a>
+      </div>`).join('')).join('') + '</div>';
+};
+
+/* ---------- contribution graph: one square per month, Aug 2025 to Dec 2026 ---------- */
+const graphMonths = []; { let y=2025,m=8; while (y<2026 || (y===2026 && m<=12)) { graphMonths.push(`${y}-${String(m).padStart(2,'0')}`); if(++m>12){m=1;y++;} } }
+const graph = () => {
+  const items = allItems();
+  const cells = graphMonths.map(m => {
+    const n = items.filter(i=>i.month===m).length;
+    const lvl = n===0?0:n===1?1:n===2?2:n===3?3:4;
+    return `<button class="cell" style="background:var(--g${lvl})" data-m="${m}" aria-label="${fmtMonth(m)}: ${n} contributions"></button>`;
+  }).join('');
+  return `<div class="sec-h"><h3>${items.length} contributions since Aug 2025</h3></div>
+    <div class="box"><div class="box-b">
+      <div class="graph">${cells}</div>
+      <div class="months">${graphMonths.map(m=>`<span>${MON[+m.slice(5)-1]}</span>`).join('')}</div>
+      <div class="legend">Less <i style="background:var(--g0)"></i><i style="background:var(--g1)"></i><i style="background:var(--g2)"></i><i style="background:var(--g3)"></i><i style="background:var(--g4)"></i> More</div>
+      <div class="gdetail" id="gdetail">Click a square to see what I worked on that month.</div>
+      <div class="note">Projects, writing and log posts, grouped by month. Some months are approximate.</div>
+    </div></div>`;
+};
+
+/* ---------- views ---------- */
+const views = {
+  overview: () => `
+    <div class="box readme">
+      <div class="box-h"><span class="mono">LukeKacprowski / README.md</span></div>
+      <div class="box-b">
+        <h3>Hi, I'm Luke</h3>
+        <p>I'm a Computer Science student at the University of Central Florida, and I want to work as a backend software engineer. The backend is where an app's real decisions happen, such as how data is stored, who can see it and whether the server holds up under load.</p>
+        <p>On my last team project I owned the entire backend, and on the one before that I was the database engineer. This semester I also learned that a good engineer has to be a good writer. Code reviews, API docs and status updates are all writing, so I've put my writing next to my code here.</p>
+        <h4>What I'm working on</h4>
+        <ul>
+          <li>Building a Java backend project, since a lot of the roles I want use Java and Spring</li>
+          <li>Game Tracker, a Letterboxd-style site for video games that I'm building on my own</li>
+        </ul>
+        <h4>Outside of code</h4>
+        <p>I'm an Eagle Scout. I play basketball and volleyball, I rock climb, I play bass, and I follow Formula 1.</p>
+      </div>
+    </div>
+    <div class="sec-h"><h3>Pinned</h3><a href="#projects" style="font-size:13px">See all projects</a></div>
+    <div class="repos">${projects.slice(0,3).map(p=>repoCard(p)).join('')}${repoCard(writing.find(w=>w.id==='rhetorical-analysis'),true)}</div>
+    ${graph()}
+    <div class="sec-h"><h3>Recent log activity</h3><a href="#log" style="font-size:13px">Full log</a></div>
+    ${commitList(posts.slice(0,3))}`,
+
+  projects: () => `<div class="sec-h"><h3>${projects.length} projects, newest first</h3></div>
+    <div class="repos">${[...projects].sort((a,b)=>b.month.localeCompare(a.month)).map(p=>repoCard(p)).join('')}</div>`,
+
+  log: () => `<div class="sec-h"><h3>Dev log</h3><span class="note">TIL notes, build logs and postmortems</span></div>${commitList(posts)}`,
+
+  writing: () => `<div class="sec-h"><h3>Professional writing from ENC 3250 (Fall 2026)</h3></div>
+    <div class="repos">${writing.map(w=>repoCard(w,true)).join('')}</div>`,
+
+  coursework: () => {
+    const groups = [...new Set(courses.map(c=>c.group))];
+    const done = courses.filter(c=>c.status==='Completed').length;
+    return `<div class="sec-h"><h3>Relevant coursework</h3><span class="note">B.S. Computer Science, UCF · ${done} completed</span></div>` +
+      groups.map(g => `<div class="box"><div class="box-h"><span class="mono">${esc(g)}</span><span>${courses.filter(c=>c.group===g).length} courses</span></div>` +
+        courses.filter(c=>c.group===g).map(c => `<div class="course">
+          <div class="course-t"><span class="code">${esc(c.code)}</span><b>${esc(c.name)}</b><span class="st ${c.status==='Completed'?'done':c.status==='Planned'?'plan':'now'}">${esc(c.status)}</span></div>
+          <p>${esc(c.note)}</p>${c.tags.length?`<div>${tags(c.tags)}</div>`:''}
+        </div>`).join('') + '</div>').join('');
+  },
+
+  resume: () => `<div class="box"><div class="box-h"><span class="mono">Kacprowski_Resume.pdf</span></div><div class="box-b resume-card">
+      <div style="max-width:52ch"><h3 style="margin:0 0 8px;font-size:20px">Resume</h3>
+        <p style="margin:0 0 14px;color:var(--muted)">One page, education first. I revised it in Fall 2026 against a Junior Software Developer posting.</p>
+        <a class="btn green" style="display:inline-block" href="docs/Kacprowski_Resume.pdf">Open PDF</a></div>
+      <div class="paper" aria-hidden="true"><i class="h"></i><i></i><i style="width:80%"></i><i></i><i style="width:70%"></i><i></i><i style="width:85%"></i><i></i><i style="width:60%"></i></div>
+    </div></div>`
+};
+
+const projectView = id => {
+  const p = projects.find(x=>x.id===id); if (!p) return views.projects();
+  const rel = posts.filter(x=>x.project===id);
+  return `<div class="crumb"><a href="#projects">projects</a> / ${esc(p.name)}</div>
+    <div class="box readme"><div class="box-h"><span class="mono">${esc(p.name)} / README.md</span><span>${esc(p.vis)} · ${fmtMonth(p.month)}</span></div>
+      <div class="box-b"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><ul>${p.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="why"><b>Why it matters:</b> ${esc(p.why)}</div>
+      <div class="repo-f" style="margin-top:14px">${langDot(p.lang)} ${tags(p.tags)}</div></div></div>
+    <div class="sec-h"><h3>Related log posts</h3></div>${commitList(rel)}`;
+};
+
+const postView = id => {
+  const p = posts.find(x=>x.id===id); if (!p) return views.log();
+  const sections = p.kind==='postmortem'
+    ? ['What happened','What I did','What I learned','What I’d change']
+    : p.kind==='build' ? ['The goal','What I built','What got in the way','Next step'] : ['What I learned','Why it matters'];
+  const proj = projects.find(x=>x.id===p.project) || writing.find(x=>x.id===p.project);
+  return `<div class="crumb"><a href="#log">log</a> / <span class="mono">${sha(p.id)}</span></div>
+    <article class="box post"><div class="box-b">
+      <div class="sub" style="display:flex;gap:8px;margin-bottom:10px"><span class="kind ${p.kind}">${p.kind}</span>${p.draft?'<span class="draft">draft</span>':''}<span class="note">${fmtDate(p.date)}</span></div>
+      <h2>${esc(p.title)}</h2>
+      ${proj?`<p class="note">Related: <a href="${projects.includes(proj)?'#p-'+proj.id:'#writing'}">${esc(proj.name)}</a></p>`:''}
+      ${sections.map(s=>`<h3>${s}</h3><p class="ph">Post coming soon.</p>`).join('')}
+      <div style="margin-top:20px">${tags(p.tags)}</div>
+    </div></article>`;
+};
+
+const tagView = t => {
+  const ps = projects.filter(p=>p.tags.includes(t)), ws = writing.filter(w=>w.tags.includes(t)), ls = posts.filter(p=>p.tags.includes(t));
+  return `<div class="crumb">tag / <span class="tag">${esc(t)}</span></div>
+    ${ps.length?`<div class="sec-h"><h3>Projects</h3></div><div class="repos">${ps.map(p=>repoCard(p)).join('')}</div>`:''}
+    ${ws.length?`<div class="sec-h"><h3>Writing</h3></div><div class="repos">${ws.map(w=>repoCard(w,true)).join('')}</div>`:''}
+    ${courses.some(c=>c.tags.includes(t))?`<div class="sec-h"><h3>Coursework</h3></div><div class="box">${courses.filter(c=>c.tags.includes(t)).map(c=>`<div class="course"><div class="course-t"><span class="code">${esc(c.code)}</span><b>${esc(c.name)}</b></div></div>`).join('')}</div>`:''}
+    <div class="sec-h"><h3>Log posts</h3></div>${commitList(ls)}`;
+};
+
+/* ---------- tabs + routing ---------- */
+const TABS = [['overview','Overview'],['projects','Projects',projects.length],['log','Log',posts.length],['writing','Writing',writing.length],['coursework','Coursework',courses.length],['resume','Resume']];
+const tabEl = document.getElementById('tabs'), main = document.getElementById('main');
+const route = () => {
+  const h = (location.hash||'#overview').slice(1);
+  let html, tab = 'overview';
+  if (views[h]) { html = views[h](); tab = h; }
+  else if (h.startsWith('p-')) { html = projectView(h.slice(2)); tab = 'projects'; }
+  else if (h.startsWith('post-')) { html = postView(h.slice(5)); tab = 'log'; }
+  else if (h.startsWith('tag-')) { html = tagView(h.slice(4)); tab = ''; }
+  else html = views.overview();
+  tabEl.innerHTML = TABS.map(([id,label,n]) => `<a href="#${id}" class="${id===tab?'on':''}" ${id===tab?'aria-current="page"':''}>${label}${n!=null?` <span class="count">${n}</span>`:''}</a>`).join('');
+  main.innerHTML = html;
+  window.scrollTo(0,0);
+};
+main.addEventListener('click', e => {
+  const c = e.target.closest('.cell'); if (!c) return;
+  const items = allItems().filter(i=>i.month===c.dataset.m);
+  document.getElementById('gdetail').innerHTML = `<b>${fmtMonth(c.dataset.m)}:</b> ` +
+    (items.length ? items.map(i=>`<a href="${i.href}">${esc(i.label)}</a>`).join(' · ') : 'nothing logged');
+});
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
